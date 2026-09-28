@@ -1,60 +1,60 @@
-import { useState, useEffect } from 'react';
-import type { Product } from '../../../interfaces/product.interface/Product.interface';
-import { toInputDate } from '../../../helpers/dateHelper';
-import type { EditProductProps } from '../../../interfaces/product.interface/EditProduct.interface';
-import { getProductByCode, patchProduct } from '../../../api/products.api';
-import { toUppercaseHelper } from '../../../helpers/toUppercaseHelper';
+import { useState, useEffect } from 'react'
+import type { Product } from '../../../interfaces/product.interface/Product.interface'
+import { toInputDate } from '../../../helpers/dateHelper'
+import type { EditProductProps } from '../../../interfaces/product.interface/EditProduct.interface'
+import { getProductByCode, patchProduct } from '../../../api/products.api'
+import { toUppercaseHelper } from '../../../helpers/toUppercaseHelper'
 
 function EditProduct({ onUpdated }: EditProductProps) {
-  const [productCode, setProductCode] = useState('');
-  const [productData, setProductData] = useState<Product | null>(null);
-  const [form, setForm] = useState<Partial<Product>>({});
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [productCode, setProductCode] = useState('')
+  const [productData, setProductData] = useState<Product | null>(null)
+  const [form, setForm] = useState<Partial<Product>>({})
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (productData) setForm(productData);
-  }, [productData]);
+    if (productData) setForm(productData)
+  }, [productData])
 
   const fetchProduct = async () => {
-    setLoading(true);
-    setError(null);
+    setLoading(true)
+    setError(null)
 
     try {
-      const data = await getProductByCode(productCode);
-      setProductData(data);
+      const data = await getProductByCode(productCode)
+      setProductData(data)
     } catch (err: any) {
-      setError(err.message || "Error al cargar producto");
-      setProductData(null);
+      setError(err.message || "Error al cargar producto")
+      setProductData(null)
     } finally {
-      setLoading(false);
+      setLoading(false)
     }
-  };
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target
     setForm((prev: any) => ({
       ...prev,
       [name]: name === 'price' || name.includes('price') ? Number(value) : value,
-    }));
-  };
+    }))
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!productData) return;
+    e.preventDefault()
+    if (!productData) return
 
     try {
       if (productData.id === undefined) {
-        alert("El producto no tiene un ID válido");
-        return;
+        alert("El producto no tiene un ID válido")
+        return
       }
-      await patchProduct(productData.id, form);
-      alert("Producto actualizado correctamente");
-      onUpdated();
+      await patchProduct(productData.id, form)
+      alert("Producto actualizado correctamente")
+      onUpdated()
     } catch (err) {
-      alert("Error al actualizar producto");
+      alert("Error al actualizar producto")
     }
-  };
+  }
 
   return (
     <div>
@@ -146,7 +146,7 @@ function EditProduct({ onUpdated }: EditProductProps) {
         </form>
       )}
     </div>
-  );
+  )
 }
 
-export default EditProduct;
+export default EditProduct
