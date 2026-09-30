@@ -1,4 +1,4 @@
-import type { FormInputProductProps } from '../../../interfaces/FormInputProduct.interface';
+import type { FormInputProductProps } from '../../../interfaces/FormInputProduct.interface'
 
 function FormInputProduct({ label, type, value, onChange, required = true }: FormInputProductProps) {
     return (
@@ -12,7 +12,7 @@ function FormInputProduct({ label, type, value, onChange, required = true }: For
                 required={required}
             />
         </div>
-    );
+    )
 }
 
-export default FormInputProduct;
+export default FormInputProduct

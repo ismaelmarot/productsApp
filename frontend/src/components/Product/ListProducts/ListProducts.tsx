@@ -1,38 +1,38 @@
-import { useEffect, useState } from 'react';
-import type { Product } from '../../../interfaces/product.interface/Product.interface';
-import type { ListProductsProps } from '../../../interfaces/product.interface/ListProducts.interface';
-import SortBar from '../../SortBar/SortBar';
-import useSortedProducts from '../../../hooks/useSortedProducts';
-import { getProducts } from '../../../api/products.api';
+import { useEffect, useState } from 'react'
+import type { Product } from '../../../interfaces/product.interface/Product.interface'
+import type { ListProductsProps } from '../../../interfaces/product.interface/ListProducts.interface'
+import SortBar from '../../SortBar/SortBar'
+import useSortedProducts from '../../../hooks/useSortedProducts'
+import { getProducts } from '../../../api/products.api'
 
 function ListProducts({ onViewProduct, onEditProduct }: ListProductsProps) {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null)
 
-  const [sortBy, setSortBy] = useState<'name' | 'price' | 'category'>('name');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [sortBy, setSortBy] = useState<'name' | 'price' | 'category'>('name')
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc')
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await getProducts();
-        setProducts(data);
+        const data = await getProducts()
+        setProducts(data)
       } catch (err: any) {
-        setError(err.message || "Error desconocido");
+        setError(err.message || "Error desconocido")
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
+    }
 
-    fetchProducts();
-  }, []);
+    fetchProducts()
+  }, [])
 
-  const sortedProducts = useSortedProducts(products, sortBy, sortOrder);
+  const sortedProducts = useSortedProducts(products, sortBy, sortOrder)
 
-  if (loading) return <p>Cargando productos...</p>;
-  if (error) return <p className='text-danger'>{error}</p>;
-  if (products.length === 0) return <p>No hay productos disponibles.</p>;
+  if (loading) return <p>Cargando productos...</p>
+  if (error) return <p className='text-danger'>{error}</p>
+  if (products.length === 0) return <p>No hay productos disponibles.</p>
 
   return (
     <>
@@ -80,7 +80,7 @@ function ListProducts({ onViewProduct, onEditProduct }: ListProductsProps) {
         </tbody>
       </table>
     </>
-  );
+  )
 }
 
-export default ListProducts;
+export default ListProducts
