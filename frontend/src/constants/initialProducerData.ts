@@ -1,4 +1,4 @@
-import type { Producer } from '../interfaces/Producer.interface';
+import type { Producer } from '../interfaces/producer.interface/Producer.interface'
 
 export const initialProducerData: Producer = {
   first_name: '',
@@ -18,4 +18,4 @@ export const initialProducerData: Producer = {
   website: '',
   social_media: '',
   note: '',
-};
+}
